@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #f0f4f8;"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.paises.MainController">
+
+    <!-- TÍTULO -->
+    <Label text="🌍 Sistema de Registro de Países"
+           style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1F4E79;"/>
+    <Label text="Unidad base: Ciudad del Vaticano = 800 habitantes"
+           style="-fx-font-size: 12; -fx-text-fill: #555; -fx-font-style: italic;"/>
+
+    <Separator/>
+
+    <!-- FORMULARIO -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="txtNombre" promptText="Nombre del país" prefWidth="200"/>
+        <TextField fx:id="txtHabitantes" promptText="Número de habitantes" prefWidth="200"/>
+        <Button text="➕ Registrar" onAction="#registrar"
+                style="-fx-background-color: #1F4E79; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16;"/>
+    </HBox>
+
+    <!-- MENSAJE -->
+    <Label fx:id="lblMensaje" style="-fx-font-size: 13;"/>
+
+    <Separator/>
+
+    <!-- BUSCADOR Y CONTROLES -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="🔍 Buscar:" style="-fx-font-weight: bold;"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar país..." prefWidth="200"
+                   onKeyReleased="#buscar"/>
+        <Label text="     "/>
+        <Button text="📋 Ver todos" onAction="#verTodos"
+                style="-fx-background-color: #2E75B6; -fx-text-fill: white; -fx-padding: 6 12;"/>
+        <Button text="🗑 Eliminar seleccionado" onAction="#eliminar"
+                style="-fx-background-color: #C62828; -fx-text-fill: white; -fx-padding: 6 12;"/>
+    </HBox>
+
+    <!-- TABLA -->
+    <TableView fx:id="tablaItems" prefHeight="320"
+               style="-fx-border-color: #2E75B6; -fx-border-width: 1;">
+        <columns>
+            <TableColumn fx:id="colPosicion"   text="#"            prefWidth="45"/>
+            <TableColumn fx:id="colNombre"     text="País"         prefWidth="200"/>
+            <TableColumn fx:id="colHabitantes" text="Habitantes"   prefWidth="120"/>
+            <TableColumn fx:id="colEquivalencia" text="Equivalencia en Vaticanos" prefWidth="220"/>
+        </columns>
+        <placeholder>
+            <Label text="No hay países registrados aún."/>
+        </placeholder>
+    </TableView>
+
+    <!-- PAGINACIÓN -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="◀ Anterior" onAction="#paginaAnterior"
+                style="-fx-background-color: #2E75B6; -fx-text-fill: white; -fx-padding: 6 12;"/>
+        <Label fx:id="lblPagina" text="Página 1"
+               style="-fx-font-weight: bold; -fx-text-fill: #1F4E79;"/>
+        <Button text="Siguiente ▶" onAction="#paginaSiguiente"
+                style="-fx-background-color: #2E75B6; -fx-text-fill: white; -fx-padding: 6 12;"/>
+        <Label fx:id="lblTotal" text="Total: 0 países"
+               style="-fx-text-fill: #555; -fx-font-style: italic;"/>
+    </HBox>
+
+</VBox>
